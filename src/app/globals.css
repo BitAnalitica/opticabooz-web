@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #faf8f4;
+  --color-navy: #12263a;
+  --color-navy-2: #1b3550;
+  --color-brass: #8a5c1a;
+  --color-brass-dark: #744c13;
+  --color-gold: #c9933b;
+  --color-gold-light: #e2b86a;
+  --color-mist: #ebf0f4;
+  --color-ink: #151b22;
+  --color-muted: #4b5563;
+  --color-line: #e3ddd2;
+  --font-serif: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brass);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.bg-navy :focus-visible,
+.focus-light:focus-visible {
+  outline-color: var(--color-gold-light);
+}
+
+::selection {
+  background: #e2b86a;
+  color: #12263a;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Fine brass rule with a small lens-like dot */
+.rule-dot::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-brass);
+  margin-right: 0.6rem;
+  vertical-align: middle;
+}
+
+.lens-grid {
+  background-image: radial-gradient(rgba(201, 147, 59, 0.22) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
